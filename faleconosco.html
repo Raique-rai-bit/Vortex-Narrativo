@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Narrativo</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* ===== VARIÁVEIS CSS ===== */
+        :root {
+            --primary-color: #7B4B3A;
+            --secondary-color: #D4A84E;
+            --menu-bg-color: #C19A6B;
+            --menu-text-color: #4B2E2B;
+            --signature-bg-color: #EFE5DA;
+            --light-bg-color: #f8f9fa;
+            --dark-text-color: #343a40;
+            --font-primary: 'Poppins', sans-serif;
+            --font-headings: 'Playfair Display', serif;
+        }
+
+          /* Estilo para as linhas visuais mais fortes */
+.accent-line-strong {
+    background-color: #000 !important; /* Exemplo de cor preta. Você pode usar a cor que preferir. */
+    height: 3px !important; /* Deixa a linha mais espessa */
+}
+
+/* Estilo para a linha do tópico "Navegação e Contato" alinhada à esquerda */
+.accent-line-strong-left {
+    margin-right: auto !important;
+    background-color: #000 !important; /* Use a mesma cor que as outras linhas */
+    height: 3px !important;
+}
+
+/* Estilo para o botão "Inscrever" azul */
+.btn-subscribe {
+    background-color: #007bff; /* Cor azul */
+    color: #fff; /* Cor do texto do botão */
+    border-color: #007bff; /* Cor da borda */
+}
+
+.btn-subscribe:hover {
+    background-color: #0056b3; /* Cor azul mais escura ao passar o mouse */
+    border-color: #0056b3;
+}
+
+
+        /* Estilos para o Modo Noturno */
+        body.dark-mode {
+            background-color: #2c1a14;
+            color: #e0e0e0;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        body.dark-mode .navbar {
+            background-color: #4B2E2B;
+            transition: background-color 0.5s ease;
+        }
+        body.dark-mode .navbar .navbar-brand,
+        body.dark-mode .navbar .nav-link,
+        body.dark-mode #dark-mode-toggle {
+            color: #e0e0e0 !important;
+        }
+        body.dark-mode .navbar .nav-link:hover,
+        body.dark-mode .navbar .nav-link.active {
+           color: #D4A84E !important;
+        }
+        body.dark-mode .section-title {
+           color: #D4A84E;
+        }
+        body.dark-mode .bg-light {
+            background-color: #3f251c !important;
+        }
+        body.dark-mode .book-card {
+           background-color: #4B2E2B;
+           color: #e0e0e0;
+        }
+        body.dark-mode .book-card .card-title {
+            color: #D4A84E;
+        }
+        body.dark-mode .main-footer {
+            background-color: #4B2E2B;
+        }
+        body.dark-mode .signature-footer {
+            background-color: #3f251c;
+            color: #e0e0e0;
+        }
+        body.dark-mode .sidebar-ads {
+            background-color: #3f251c;
+            border: 1px solid #4B2E2B;
+        }
+        body.dark-mode .sidebar-ads h4 {
+            color: #D4A84E;
+            border-bottom-color: #7B4B3A;
+        }
+        /* Remove os padrões decorativos no modo escuro */
+        body.dark-mode .pattern-bg,
+        body.dark-mode .decorated-section::before,
+        body.dark-mode .decorated-section::after {
+            background-image: none;
+        }
+
+
+        /* ===== ESTILOS GERAIS ===== */
+        body {
+            font-family: var(--font-primary);
+            color: var(--dark-text-color);
+            padding-top: 70px;
+            background-color: #FFFFFF; /* Garante fundo branco no modo claro */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-headings);
+            font-weight: 700;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .section-title {
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        .section-title.text-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .texto-justificado-identado p {
+            text-align: justify;
+            text-indent: 2em;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== NAVEGAÇÃO ===== */
+        .navbar {
+            background-color: var(--menu-bg-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+        .navbar .navbar-brand {
+            font-family: var(--font-headings);
+            font-size: 1.5rem;
+            color: var(--menu-text-color) !important;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .navbar-brand:hover {
+            color: #fff !important;
+        }
+        .navbar .nav-link {
+            color: var(--menu-text-color) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: #fff !important;
+        }
+        .navbar-toggler {
+            border: none;
+            color: var(--menu-text-color);
+            font-size: 1.5rem;
+        }
+        #dark-mode-toggle {
+            cursor: pointer;
+            font-size: 1.25rem;
+            color: var(--menu-text-color);
+            margin-left: 20px;
+            transition: transform 0.3s ease;
+        }
+        #dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== BANNER PRINCIPAL ===== */
+        .banner {
+            background: url('img/Vortexlit.jpg') no-repeat center center;
+            background-size: cover;
+            transform: translateY(-1%);
+            background-attachment: fixed;
+            height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+        }
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(20, 20, 20, 0.2);
+        }
+        .banner .container {
+            position: relative;
+            z-index: 2;
+        }
+        .banner h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+        .banner p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+
+        /* ===== SIDEBAR DE ANÚNCIOS ===== */
+        .sidebar-ads {
+            background-color: var(--signature-bg-color);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        .sidebar-ads h4 {
+            font-family: var(--font-headings);
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            text-align: center;
+        }
+        .ad-slot {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .ad-slot:last-child {
+            margin-bottom: 0;
+        }
+        .ad-slot img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        /* Corrigindo a cor da primeira publicidade */
+        .ad-slot a img[alt="Anúncio 1"] {
+            background-color: var(--C19A6B);
+        }
+
+        /* ===== BOTÕES ===== */
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 500;
+            padding: 10px 25px;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #5a3526;
+            border-color: #5a3526;
+            transform: translateY(-2px);
+        }
+        
+        .text-link {
+            color: var(--primary-color);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .text-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .book-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+        }
+
+        #contato .form-control {
+            border: 1px solid #000;
+        }
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(212, 168, 78, 0.25);
+        }
+        
+        .main-footer {
+            background-color: var(--primary-color);
+            color: #f1f1f1;
+        }
+        .main-footer h5 {
+            color: #fff;
+        }
+        .main-footer a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .main-footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        .signature-footer {
+            background-color: var(--signature-bg-color);
+            color: var(--menu-text-color);
+        }
+
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2c1a14;
+            color: #fff;
+            padding: 15px 0;
+            z-index: 1050;
+            display: none;
+        }
+        #accept-cookies {
+            background-color: var(--secondary-color);
+            color: var(--menu-text-color);
+            border: none;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 991px) {
+            .sidebar-ads {
+                margin-top: 40px;
+            }
+        }
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+            }
+            .banner {
+                height: auto;
+                padding: 100px 0;
+            }
+            .banner h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                text-align: center;
+            }
+            .section-title::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            /* Esconde as decorações em telas menores para não poluir */
+            .decorated-section::before,
+            .decorated-section::after {
+                display: none;
+            }
+        }
+        
+        /* ===== NOVOS ESTILOS DECORATIVOS (APENAS MODO CLARO) ===== */
+        
+        /* Estampa sutil para seções de fundo branco */
+        .pattern-bg {
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cg fill-rule="evenodd"%3E%3Cg fill="%23c19a6b" fill-opacity="0.1"%3E%3Cpath opacity=".5" d="M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z"/%3E%3Cpath d="M6 5V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h9V0h1v5h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5h-9v5h-1v-5H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0v-1h5v-9H0V5h5z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+
+        /* Ícones decorativos de canto para seções .bg-light */
+        .decorated-section {
+            position: relative;
+            z-index: 1;
+            overflow: hidden; /* Garante que os pseudo-elementos não vazem */
+        }
+        .decorated-section::before,
+        .decorated-section::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%237B4B3A" opacity="0.1"%3E%3Cpath d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12h2v4h-2zm0 6h2v2h-2z" transform="scale(0.01)"/%3E%3Cpath d="M13.2.19c-.38-.26-1.02-.26-1.4 0C10.6.9 10 2.45 10 3.5c0 .6.14 1.3.4 1.9.5 1.2 1.6 2 1.6 3.6 0 1.2-.84 2-1.5 2-.46 0-1.1-.3-1.5-.7-.4-.4-1-.4-1.4 0s-.4 1 0 1.4c.7.7 1.8 1.3 2.9 1.3 1.9 0 3.5-1.6 3.5-4 0-1.9-1.2-3.1-1.9-4.2C14.1 3.55 14 2.45 14 1.5c0-.9-.25-1.9-1.8-1.31zM4.19 10.8c-.26.38-.26 1.02 0 1.4.7.9 2.2 1.5 3.3 1.5.6 0 1.3-.14 1.9-.4 1.2-.5 2-1.6 3.6-1.6 1.2 0 2 .84 2 1.5 0 .46-.3 1.1-.7 1.5-.4.4-.4 1 0 1.4s1 .4 1.4 0c.7-.7 1.3-1.8 1.3-2.9 0-1.9-1.6-3.5-4-3.5-1.9 0-3.1 1.2-4.2 1.9C9.55 14.9 8.45 15 7.5 15c-.9 0-1.9-.25-1.31-1.8.19-.38-.05-.82-.44-1.02s-.82-.05-1.02.44c-1.06 2.1-2.2 2.2-2.9 2.2-.5 0-1.3-.1-1.3-1s.8-2.2 2.7-3.6zm15.62 0c.38.26 1.02.26 1.4 0 .9-.7 1.5-2.2 1.5-3.3 0-.6-.14-1.3-.4-1.9-1.2-.5-2-1.6-3.6-1.6-1.2 0-2 .84-2 1.5 0 .46.3 1.1.7 1.5.4.4.4 1 0 1.4s-1-.4-1.4 0c-.7.7-1.8 1.3-2.9 1.3-1.9 0-3.5-1.6-3.5-4 0-1.9 1.2-3.1 1.9-4.2.8-1.1 1.7-2.2 2.6-2.2.9 0 1.9.25 1.31 1.8-.19.38.05.82.44 1.02s.82.05 1.02-.44c1.06-2.1 2.2-2.2 2.9-2.2.5 0 1.3.1 1.3 1s-.8 2.2-2.7 3.6zm-15.62 0z" fill="%237B4B3A" opacity="0.1"/%3E%3C/svg%3E');
+            background-repeat: no-repeat;
+            background-size: contain;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .decorated-section::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .decorated-section::after {
+            bottom: -20px;
+            right: -20px;
+            transform: rotate(180deg);
+        }
+
+    </style>
+</head>
+<body data-spy="scroll" data-target="#main-navbar" data-offset="80">
+    <header>
+        <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#inicio">
+                    <i class="fas fa-book-open mr-2"></i> Vortex Narrativo
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="quemsomos.html">Quem Somos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#livros">Livros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html">Matérias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Contato</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="dark-mode-toggle" aria-label="Alternar modo escuro">
+                                <i class="fas fa-book"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+      
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="contato" class="py-5 bg-light decorated-section">
+            <div class="container">
+                
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <h2 class="section-title text-center mb-5">Fale Conosco</h2>
+                        <form>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="nome">Nome</label>
+                                    <input type="text" class="form-control" id="nome" placeholder="Seu nome completo" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="email">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="seu.email@exemplo.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="assunto">Assunto</label>
+                                <input type="text" class="form-control" id="assunto" placeholder="Sobre o que gostaria de falar?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="mensagem">Mensagem</label>
+                                <textarea class="form-control" id="mensagem" rows="5" placeholder="Digite sua mensagem aqui..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        <aside class="sidebar-ads">
+                            <h4>Publicidade</h4>
+                            <div class="ad-slot">
+                                <a href="#"><img src="https://placehold.co/300x250/C19A6B/FFFFFF?text=Anúncio+1" alt="Anúncio 1" class="img-fluid"></a>
+                            </div>
+                            <div class="ad-slot">
+                                <a href="#"><img src="https://placehold.co/300x250/C19A6B/FFFFFF?text=Anúncio+2" alt="Anúncio 2" class="img-fluid"></a>
+                            </div>
+                            <div class="ad-slot">
+                                <a href="#"><img src="https://placehold.co/300x250/7B4B3A/FFFFFF?text=Anúncio+3" alt="Anúncio 3" class="img-fluid"></a>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+<footer class="main-footer pt-5 pb-4">
+    <div class="container text-center text-md-left">
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <h5 class="text-uppercase font-weight-bold">Vortex Narrativo</h5>
+                <hr class="accent-line accent-line-strong mb-4 mt-0 d-inline-block mx-auto" style="width: 60px; margin-left: 0; border: 2px solid #000;">
+                <p class="text-justify indent-paragraph">
+                    Um turbilhão de histórias pra você...
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-4 d-flex flex-column justify-content-center">
+                <h5 class="text-uppercase font-weight-bold">Navegação e Contato</h5>
+                <hr class="accent-line accent-line-strong mb-4 mt-0 d-inline-block mx-auto" style="width: 60px; margin-left: 0; border: 2px solid #000;">
+                <p><a href="#quem-somos" class="footer-link">Sobre Nós</a></p>
+                <p><a href="#livros" class="footer-link">Livros</a></p>
+                <p><a href="#materias" class="footer-link">Matérias</a></p>
+                <p><a href="#contato" class="footer-link">Contato</a></p>
+                
+                <p class="mt-4">
+                    <a href="mailto:vortexliterario@gmail.com" class="footer-link contact-icon">
+                        <i class="fas fa-envelope mr-2"></i> vortexnarrativo@gmail.com
+                    </a>
+                </p>
+                <p class="mt-2">
+                    <a href="[URL_DO_SEU_INSTAGRAM]" class="footer-link contact-icon">
+                        <i class="fab fa-instagram mr-2"></i> Instagram
+                    </a>
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 class="text-uppercase font-weight-bold">Receba Novidades</h5>
+                <hr class="accent-line accent-line-strong mb-4 mt-0 d-inline-block mx-auto" style="width: 60px; margin-left: 0; border: 2px solid #000;">
+                <p class="subscribe-text">
+                    Coloque seu e-mail abaixo para receber em primeira mão nossas últimas notícias, resenhas e promoções exclusivas.
+                </p>
+                <form action="#" method="post" id="email-form">
+                    <div class="input-group mb-3 custom-input">
+                        <input type="email" class="form-control" placeholder="Seu e-mail" aria-label="Seu e-mail">
+                        <div class="input-group-append">
+                            <button class="btn btn-subscribe" type="submit">Inscrever</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="signature-footer text-center py-3">
+        © 2025 Copyright:
+        <a href="#" class="footer-link">VortexNarrativo.com</a>
+    </div>
+</footer>
+
+    <div id="cookie-banner">
+        <div class="container d-flex justify-content-between align-items-center">
+            <p class="mb-0">Este site utiliza cookies... <a href="#">Política de Privacidade</a>.</p>
+            <button id="accept-cookies" class="btn btn-sm">Aceitar e Fechar</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cookieBanner = document.getElementById('cookie-banner');
+            const acceptCookiesButton = document.getElementById('accept-cookies');
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const body = document.body;
+
+            if (!localStorage.getItem('cookiesAccepted')) {
+                cookieBanner.style.display = 'block';
+            }
+
+            acceptCookiesButton.addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'true');
+                cookieBanner.style.transition = 'opacity 0.5s ease';
+                cookieBanner.style.opacity = '0';
+                setTimeout(() => {
+                    cookieBanner.style.display = 'none';
+                }, 500);
+            });
+
+            // Lógica para o modo noturno
+            darkModeToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                body.classList.toggle('dark-mode');
+                const isDarkMode = body.classList.contains('dark-mode');
+                const icon = darkModeToggle.querySelector('i');
+                if (isDarkMode) {
+                    icon.classList.remove('fa-book');
+                    icon.classList.add('fa-book-open');
+                } else {
+                    icon.classList.remove('fa-book-open');
+                    icon.classList.add('fa-book');
+                }
+                localStorage.setItem('darkMode', isDarkMode);
+            });
+            
+            // Manter o modo noturno ao recarregar a página
+            if (localStorage.getItem('darkMode') === 'true') {
+                body.classList.add('dark-mode');
+                darkModeToggle.querySelector('i').classList.remove('fa-book');
+                darkModeToggle.querySelector('i').classList.add('fa-book-open');
+            }
+
+            $('body').scrollspy({ target: '#main-navbar', offset: 80 });
+            $('.navbar-nav>li>a').on('click', function(){
+                $('.navbar-collapse').collapse('hide');
+            });
+        });
+    </script>
+</body>
+</html>
